@@ -125,7 +125,7 @@ Sens des modes :
 | `SCHEDULE` | Filtration selon les plannings. **Inactif**, seule l'heure de fin des créneaux s'applique : elle **arrête** la filtration |
 | `BOOST` | Électrolyse à 100 % pendant `boostDuration` heures, puis arrêt automatique par l'appareil |
 | `SPA` / `COVER` | Production −80 %, seulement **sans sonde ORP** |
-| `WINTER` | Production ramenée à 85 % |
+| `WINTER` | Production ramenée à 85 %, seulement **sans sonde ORP** (sans effet sinon) |
 
 ### 4.2 Consignes — `POST /device/change-target {serialNumber, targets}`
 
@@ -150,8 +150,8 @@ Chaque sonde s'active ou se désactive avec le drapeau `*Connected` correspondan
 
 | Action | Conséquence |
 |---|---|
-| `orpConnected = false` | l'appareil n'utilise plus l'ORP : la production se règle par la **consigne fixe** `cell` (%). `SPA` et `COVER` deviennent disponibles |
-| `orpConnected = true` | régulation sur la consigne ORP. `cell` n'a plus d'effet |
+| `orpConnected = false` | l'appareil n'utilise plus l'ORP : la production se règle par la **consigne fixe** `cell` (%). `SPA` et `COVER` deviennent disponibles, `WINTER` reprend effet |
+| `orpConnected = true` | régulation sur la consigne ORP. `cell` et `WINTER` n'ont plus d'effet |
 | `phConnected = false` | plus de régulation du pH (pompe à acide) |
 | `tempConnected = false` | plus de mesure de température |
 | `isVsdPumpConnected` | déclare une pompe VSD Davey reliée au contrôleur, dont la vitesse suit `vsdPumpSpeed` (supposé). Ce n'est pas une détection : sans pompe compatible, sans effet |

@@ -22,7 +22,7 @@ Huit valeurs de mode existent, mais `PUMP` et `HEAT` n'ont aucun fonctionnement 
 | `BOOST` | administrateurs | Électrolyse à 100 % pendant `boostDuration` heures |
 | `SPA` | administrateurs | Production −80 %, seulement **sans sonde ORP** (voir 1.3) |
 | `COVER` | administrateurs | Production −80 %, seulement **sans sonde ORP** (voir 1.3) |
-| `WINTER` | administrateurs | Production ramenée à 85 % |
+| `WINTER` | administrateurs | Production ramenée à 85 %, **sans effet avec une sonde ORP** (voir 1.3) |
 | `PUMP`, `HEAT` | personne | Aucun format ni effet connu : **à ne pas exposer** |
 
 Administrateurs = rôles `ADMIN` et `SUPER` (voir 2.3).
@@ -47,6 +47,12 @@ activable = !status.orpConnected && device.isConnected && utilisateur administra
 Avec une sonde ORP, l'appareil régule le chlore sur la mesure ORP, et la réduction de 80 % de
 SPA / COVER n'a pas de sens : ces modes ne réduisent la production que lorsqu'aucune sonde ORP
 n'est connectée.
+
+**👁 `WINTER` est lui aussi sans effet avec une sonde ORP.** Le mode s'active (il a été observé
+actif sur un appareil avec sonde ORP connectée), mais la production suit alors la régulation
+ORP : la production instantanée `status.cellOutput` est montée à 100 % avec `WINTER` actif. La
+réduction à 85 % ne vaut qu'en production fixe, sans sonde ORP. Le manuel d'installation
+ProMatic Lifeguard (§9.3) le confirme.
 
 ### 1.4 👁 Région Europe (`region == 1`)
 
@@ -187,7 +193,8 @@ champs `*Connected` de `/device/status`.
 
 1. Ne pas exposer `PUMP` ni `HEAT`.
 2. Refuser `SCHEDULE` si `BOOST` est actif, et inversement.
-3. Rendre `SPA` et `COVER` indisponibles quand `status.orpConnected` est vrai.
+3. Rendre `SPA` et `COVER` indisponibles quand `status.orpConnected` est vrai, et signaler
+   que `WINTER` est alors sans effet.
 4. Exposer **soit** la consigne ORP (sonde ORP présente), **soit** la consigne cellule `cell`
    (pas de sonde ORP), jamais les deux en écriture.
 5. Consigne de température seulement si `heatPump` est renseigné.

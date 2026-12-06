@@ -23,7 +23,7 @@
 
 | Donnée | Source | Proposition Home Assistant |
 |---|---|---|
-| `modes` hors MANUAL/BOOST : `SPA`, `COVER`, `WINTER`, `SCHEDULE` (**pas** `PUMP` ni `HEAT`, sans fonctionnement connu) | `/device/me` | Un `switch` par mode, avec les conditions de [business-rules.md](business-rules.md). L'appareil testé est en `WINTER`, que l'intégration n'affiche pas |
+| `modes` hors MANUAL/BOOST : `SPA`, `COVER`, `WINTER`, `SCHEDULE` (**pas** `PUMP` ni `HEAT`, sans fonctionnement connu) | `/device/me` | Un `switch` par mode, avec les conditions de [business-rules.md](business-rules.md). L'appareil testé a été observé en `WINTER` (sans effet, car il a une sonde ORP), que l'intégration n'affiche pas |
 | État `BACKWASH` (dans `modes`). `FILTERING` = `status.flow == 1`, `CHLORINATING` = `status.cellOutput > 0` (calculés) | `/device/me`, `/device/status` | `binary_sensor` |
 | `tempTarget` | `/device/me` | `number` 15–39 °C (écriture : `targets.temp`) |
 | `cellOutput` (consigne sans sonde ORP) | `/device/me` | `number` 0–100 %, par pas de 5 (écriture : `targets.cell`). Aujourd'hui, la consigne est **écrasée** par la mesure lors de la fusion `me \| status` |
@@ -59,7 +59,7 @@ Détail dans [business-rules.md](business-rules.md) et [behavior.md](behavior.md
 | # | Règle | Intégration actuelle | Risque |
 |---|---|---|---|
 | R1 | `SCHEDULE` et `BOOST` s'excluent | `BOOST` activable sans regarder `SCHEDULE` (mode non exposé, mais il peut être actif sur l'appareil) | Combinaison au comportement inconnu |
-| R2 | `SPA` / `COVER` seulement sans sonde ORP | non exposés | À respecter si on les ajoute |
+| R2 | `SPA` / `COVER` seulement sans sonde ORP, `WINTER` sans effet avec sonde ORP | non exposés | À respecter si on les ajoute |
 | R3 | Consigne ORP **ou** consigne cellule selon la présence de la sonde ORP | `select` ORP toujours disponible, consigne cellule envoyée sous le mauvais nom (`cellOutput`) | Consigne ORP sans effet sans sonde |
 | R4 | Contrôles désactivés si l'appareil est hors ligne (`isConnected == false`) | toujours actifs | Commandes perdues ou en attente |
 | R5 | Commandes autres que `MANUAL` / `SCHEDULE` réservées aux rôles `ADMIN` et `SUPER` | aucun contrôle de rôle | Erreurs API (probablement 401/403) pour un compte `USER` |

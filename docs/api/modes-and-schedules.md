@@ -13,7 +13,7 @@ Le champ `modes` de `/device/me` est une **liste de chaînes**. On la remplace e
 | `SPA` | Spa Mode | Production réduite de 80 %. Activable seulement **sans sonde ORP** |
 | `BOOST` | Boost Mode | Électrolyseur à 100 % pendant `boostDuration` heures (24 par défaut). L'ORP est ignoré pendant le boost |
 | `COVER` | Cover Mode | Volet fermé. Production réduite de 80 %, activable seulement **sans sonde ORP**. Détection automatique avec un volet motorisé raccordé |
-| `WINTER` | Winter Mode | Production ramenée à 85 % (hivernage actif) |
+| `WINTER` | Winter Mode | Production ramenée à 85 %, seulement **sans sonde ORP**. Avec une sonde ORP, le mode s'active mais reste sans effet |
 | `SCHEDULE` | Schedule Mode | Filtration selon les plannings (`schedules`). Non modifiable à distance en Europe |
 | `PUMP`, `HEAT` | Pump Mode, Heat Mode | Valeurs connues, sans fonctionnement connu : ne pas utiliser |
 
@@ -34,7 +34,7 @@ Le détail, avec les conditions exactes, est dans [business-rules.md](business-r
 
 - Activer un mode = l'**ajouter en tête** de la liste, puis envoyer toute la liste. Désactiver = le retirer, puis envoyer toute la liste.
 - **`SCHEDULE` et `BOOST` s'excluent.**
-- **`SPA` et `COVER` sont sans effet quand une sonde ORP est connectée.**
+- **`SPA`, `COVER` et `WINTER` sont sans effet quand une sonde ORP est connectée.**
 - `BOOST`, `SPA`, `COVER` et `WINTER` sont réservés aux administrateurs (`ADMIN` ou `SUPER`). `MANUAL` et `SCHEDULE` sont ouverts à tous.
 - Aucune commande quand l'appareil est hors ligne.
 - En région Europe (`region == 1`), `SCHEDULE` et les plannings sont à traiter en lecture seule.
